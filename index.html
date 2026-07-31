@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff8f70">
+  <meta name="description" content="Wedding memories of Rosebelyn and Jan ric Duldulao.">
+  <title>Rosebelyn & Jan ric | Wedding Memories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+  <section class="login-screen" id="loginScreen" aria-label="Private wedding album login">
+    <div class="login-overlay"></div>
+    <form class="login-card" id="loginForm" autocomplete="on">
+      <p class="login-kicker">Private wedding memories</p>
+      <h1>Rosebelyn <span>&amp;</span> Jan ric</h1>
+      <p class="login-copy">Enter the couple’s private login to open their summer wedding album.</p>
+      <label>
+        <span>Username</span>
+        <input id="username" name="username" type="text" autocomplete="username" required placeholder="Username">
+      </label>
+      <label>
+        <span>Password</span>
+        <div class="password-field">
+          <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Password">
+          <button id="showPassword" type="button" aria-label="Show password">Show</button>
+        </div>
+      </label>
+      <p class="login-error" id="loginError" role="alert" aria-live="polite"></p>
+      <button class="login-submit" type="submit">Open our memories</button>
+      <p class="login-date">May 18, 2026 · 2:00 PM Philippine Time</p>
+    </form>
+  </section>
+
+  <div id="siteContent" class="site-content" aria-hidden="true">
+  <header class="hero" id="home">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="#home">R & J</a>
+      <div class="nav-links">
+        <button class="logout-button" id="logoutButton" type="button">Log out</button>
+        <a href="#story">Our Day</a>
+        <a href="#gallery">Gallery</a>
+        <button class="music-button" id="musicButton" type="button" aria-pressed="false">
+          <span class="music-icon" aria-hidden="true">♪</span>
+          <span id="musicText">Play our song</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="sun-glow" aria-hidden="true"></div>
+    <div class="leaf leaf-one" aria-hidden="true">🌿</div>
+    <div class="leaf leaf-two" aria-hidden="true">🌺</div>
+
+    <div class="hero-content shell">
+      <p class="eyebrow">A summer love story</p>
+      <h1><span>Rosebelyn</span><em>&</em><span>Jan ric</span></h1>
+      <p class="wedding-date">May 18, 2026 · 2:00 PM · Philippine Time</p>
+      <p class="hero-copy">Seventy moments from the day we promised forever.</p>
+      <div class="hero-actions">
+        <a class="primary-button" href="#gallery">See our memories</a>
+        <a class="secondary-button" href="#story">Wedding details</a>
+      </div>
+    </div>
+
+    <div class="wave" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="story section shell" id="story">
+      <div class="section-heading">
+        <p class="eyebrow">Our forever began</p>
+        <h2>One beautiful summer afternoon</h2>
+        <p>Surrounded by love, laughter, family, and friends, Rosebelyn and Jan ric began their married life together.</p>
+      </div>
+
+      <div class="details-grid">
+        <article class="detail-card">
+          <span class="detail-icon" aria-hidden="true">💍</span>
+          <h3>The day</h3>
+          <p>Monday, May 18, 2026</p>
+        </article>
+        <article class="detail-card">
+          <span class="detail-icon" aria-hidden="true">☀️</span>
+          <h3>The time</h3>
+          <p>2:00 PM Philippine Time</p>
+        </article>
+        <article class="detail-card">
+          <span class="detail-icon" aria-hidden="true">♥</span>
+          <h3>Married for</h3>
+          <p id="marriedFor">Counting every beautiful moment…</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <div class="shell quote-wrap">
+        <p>“When I met you, I knew I would feel this way.”</p>
+        <span>Our song: When I Met You · APO Hiking Society</span>
+      </div>
+    </section>
+
+    <section class="gallery-section section" id="gallery">
+      <div class="shell">
+        <div class="gallery-header">
+          <div class="section-heading left">
+            <p class="eyebrow">Seventy memories</p>
+            <h2>Our wedding gallery</h2>
+            <p>Tap any photograph to see it full screen.</p>
+          </div>
+          <div class="gallery-tools">
+            <button class="tool-button" id="favoritesButton" type="button">♡ Favorites</button>
+            <button class="tool-button" id="organizeButton" type="button" aria-pressed="false">Organize photos</button>
+            <button class="tool-button danger hidden" id="resetButton" type="button">Reset order</button>
+          </div>
+        </div>
+
+        <div class="organizer-note hidden" id="organizerNote">
+          Drag photos or use the arrow buttons. Choose a cover photo with the star. Your arrangement is saved in this browser.
+        </div>
+
+        <div class="gallery" id="galleryGrid" aria-live="polite"></div>
+        <p class="empty-state hidden" id="emptyState">No favorite photos yet. Tap the heart on any photo to save it here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-content">
+      <p class="footer-script">Rosebelyn & Jan ric</p>
+      <p>May 18, 2026 · Made with love</p>
+    </div>
+  </footer>
+
+  <audio id="weddingSong" preload="none" loop>
+    <source src="assets/music/when-i-met-you.mp3" type="audio/mpeg">
+  </audio>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo viewer">×</button>
+    <button class="lightbox-nav previous" id="lightboxPrevious" type="button" aria-label="Previous photo">‹</button>
+    <figure>
+      <img id="lightboxImage" src="" alt="Wedding memory">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Next photo">›</button>
+  </dialog>
+
+  <script src="script.js"></script>
+  </div>
+</body>
+</html>
